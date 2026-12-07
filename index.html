@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="description" content="Rebind the six buttons on a SayoDevice 2x3B keypad or its 2.4 GHz receiver.">
+  <title>Sayo Keypad</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="intro">
+      <div>
+        <h1>Sayo Keypad</h1>
+        <p>Rebind the six buttons on your SayoDevice 2x3B.</p>
+      </div>
+      <button id="connect" class="primary" type="button">Connect device</button>
+    </header>
+
+    <section class="device" aria-labelledby="device-title">
+      <div class="device-header">
+        <div>
+          <h2 id="device-title">No device connected</h2>
+          <p id="device-detail">Choose the USB-C keypad or its wireless receiver.</p>
+        </div>
+        <div class="layer-control">
+          <label for="layer">Edit layer</label>
+          <select id="layer" disabled>
+            <option value="both">Both default layers</option>
+            <option value="0">Base layer</option>
+            <option value="1">Second layer</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset id="keypad" disabled>
+        <legend class="sr-only">Keypad buttons in row order</legend>
+        <div id="buttons" class="keypad-grid"></div>
+      </fieldset>
+
+      <div class="actions">
+        <button id="preset" type="button" disabled>Use F13–F18</button>
+        <div class="save-actions">
+          <button id="reset" type="button" disabled>Reset changes</button>
+          <button id="save" class="primary" type="button" disabled>Save to device</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript><p>Enable JavaScript to connect to the keypad.</p></noscript>
+
+    <details>
+      <summary>Connection help</summary>
+      <p>Open this page in a desktop browser with WebHID support, such as Chrome or Edge. On Linux, an administrator may need to install the <a href="./linux/70-sayodevice-2x3b.rules" download>device access rule</a>.</p>
+      <p>The keypad and receiver share a name in the browser picker. If both are plugged in, unplug the one you don’t want to edit. Save each device separately to use the same bindings in both modes.</p>
+      <p><a href="https://github.com/Alesc0/sayo-keypad-web#linux-setup">Linux setup instructions and source code</a></p>
+    </details>
+  </main>
+
+  <template id="key-template">
+    <div class="key">
+      <label></label>
+      <select></select>
+      <p class="saved-binding"></p>
+    </div>
+  </template>
+</body>
+</html>

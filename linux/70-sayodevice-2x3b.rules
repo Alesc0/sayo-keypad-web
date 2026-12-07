@@ -1,0 +1,2 @@
+# Allow the active desktop user to open the SayoDevice 2x3B configuration interface.
+SUBSYSTEM=="hidraw", ENV{ID_BUS}=="usb", ENV{ID_VENDOR_ID}=="8089", ENV{ID_MODEL_ID}=="0008", ENV{ID_USB_INTERFACE_NUM}=="01", TAG+="uaccess"
